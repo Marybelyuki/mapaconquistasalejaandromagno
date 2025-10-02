@@ -1,0 +1,456 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { MapPin, Calendar, Swords, Flag, Trophy, Shield, ChevronLeft, ChevronRight } from 'lucide-react';
+
+const MapaConquistas = () => {
+  const [selectedBattle, setSelectedBattle] = useState(0);
+  const scrollContainerRef = useRef(null);
+
+  const conquistas = [
+    {
+      nombre: "Macedonia - Punto de Partida",
+      año: "336 a.C.",
+      coordX: 22,
+      coordY: 30,
+      descripcion: "Alejandro asciende al trono tras el asesinato de su padre Filipo II. Tiene 20 años y un ejército macedonio invencible.",
+      imagen: "https://images.unsplash.com/photo-1604077340174-6e77cc52de8e?w=800&h=600&fit=crop&q=80",
+      tipo: "inicio",
+      resultado: "Consolidación del poder",
+      tropas: "40,000 soldados"
+    },
+    {
+      nombre: "Batalla del Gránico",
+      año: "334 a.C.",
+      coordX: 35,
+      coordY: 32,
+      descripcion: "Primera gran victoria contra los persas. Alejandro cruza el río Gránico y derrota a los sátrapas persas en Asia Menor.",
+      imagen: "https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?w=800&h=600&fit=crop&q=80",
+      tipo: "batalla",
+      resultado: "Victoria decisiva",
+      tropas: "35,000 macedonios vs 40,000 persas"
+    },
+    {
+      nombre: "Batalla de Issos",
+      año: "333 a.C.",
+      coordX: 42,
+      coordY: 36,
+      descripcion: "Alejandro derrota personalmente al rey persa Darío III, quien huye del campo de batalla. Captura a la familia real persa.",
+      imagen: "https://images.unsplash.com/photo-1555400082-67f99ae7fbb4?w=800&h=600&fit=crop&q=80",
+      tipo: "batalla",
+      resultado: "Victoria épica - Darío huye",
+      tropas: "40,000 macedonios vs 100,000 persas"
+    },
+    {
+      nombre: "Asedio de Tiro",
+      año: "332 a.C.",
+      coordX: 44,
+      coordY: 41,
+      descripcion: "Asedio de 7 meses a la ciudad-fortaleza de Tiro. Alejandro construye un camino en el mar para conquistar la isla.",
+      imagen: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&q=80",
+      tipo: "asedio",
+      resultado: "Victoria tras largo asedio",
+      tropas: "Ingeniería militar innovadora"
+    },
+    {
+      nombre: "Egipto - Fundación de Alejandría",
+      año: "331 a.C.",
+      coordX: 38,
+      coordY: 45,
+      descripcion: "Alejandro es recibido como libertador en Egipto. Funda la ciudad de Alejandría, que se convertirá en centro cultural del mundo.",
+      imagen: "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=800&h=600&fit=crop&q=80",
+      tipo: "fundacion",
+      resultado: "Proclamado Faraón y Hijo de Zeus-Amón",
+      tropas: "Conquista pacífica"
+    },
+    {
+      nombre: "Batalla de Gaugamela",
+      año: "331 a.C.",
+      coordX: 50,
+      coordY: 38,
+      descripcion: "La batalla decisiva. Alejandro derrota al ejército completo de Darío III en las llanuras de Gaugamela. El Imperio Persa cae.",
+      imagen: "https://images.unsplash.com/photo-1513147122760-ad1d5bf68cdb?w=800&h=600&fit=crop&q=80",
+      tipo: "batalla",
+      resultado: "Victoria total - Fin del Imperio Persa",
+      tropas: "47,000 macedonios vs 250,000 persas"
+    },
+    {
+      nombre: "Babilonia",
+      año: "331 a.C.",
+      coordX: 52,
+      coordY: 40,
+      descripcion: "Entrada triunfal en Babilonia. La ciudad abre sus puertas sin resistencia. Alejandro se proclama Rey de Asia.",
+      imagen: "https://images.unsplash.com/photo-1580060839596-c480afb1841a?w=800&h=600&fit=crop&q=80",
+      tipo: "conquista",
+      resultado: "Proclamado Rey de Babilonia",
+      tropas: "Conquista pacífica"
+    },
+    {
+      nombre: "Persépolis",
+      año: "330 a.C.",
+      coordX: 58,
+      coordY: 42,
+      descripcion: "Conquista y posterior incendio de Persépolis, capital ceremonial persa. Un acto simbólico de venganza por la invasión persa a Grecia.",
+      imagen: "https://images.unsplash.com/photo-1525715843408-5c6ec44503b1?w=800&h=600&fit=crop&q=80",
+      tipo: "conquista",
+      resultado: "Destrucción de la capital persa",
+      tropas: "Saqueo legendario"
+    },
+    {
+      nombre: "Asia Central - Sogdiana",
+      año: "329-327 a.C.",
+      coordX: 68,
+      coordY: 35,
+      descripcion: "Campañas en las estepas de Asia Central. Alejandro se casa con Roxana, princesa de Bactriana, uniendo Oriente y Occidente.",
+      imagen: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=800&h=600&fit=crop&q=80",
+      tipo: "campana",
+      resultado: "Pacificación de Asia Central",
+      tropas: "Guerra de guerrillas - 2 años"
+    },
+    {
+      nombre: "India - Batalla del Hidaspes",
+      año: "326 a.C.",
+      coordX: 78,
+      coordY: 42,
+      descripcion: "Última gran batalla. Alejandro derrota al rey Poro y sus elefantes de guerra. Sus tropas se niegan a avanzar más hacia el este.",
+      imagen: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop&q=80",
+      tipo: "batalla",
+      resultado: "Victoria pírrica - Motín de tropas",
+      tropas: "Primera vez contra elefantes de guerra"
+    },
+    {
+      nombre: "Babilonia - El Final",
+      año: "323 a.C.",
+      coordX: 52,
+      coordY: 40,
+      descripcion: "Alejandro regresa a Babilonia para reorganizar su imperio. Muere misteriosamente a los 32 años, posiblemente por fiebre o envenenamiento.",
+      imagen: "https://images.unsplash.com/photo-1519974719765-e6559eac2575?w=800&h=600&fit=crop&q=80",
+      tipo: "final",
+      resultado: "Muerte del conquistador - Imperio fragmentado",
+      tropas: "10 años de conquistas - 22,000 km recorridos"
+    }
+  ];
+
+  // Colores ajustados a la paleta de la imagen
+  const getTipoColor = (tipo) => {
+    const colores = {
+      inicio: "bg-[#4CAF50]",    // Verde más vibrante para inicio
+      batalla: "bg-[#D32F2F]",     // Rojo más profundo para batalla
+      asedio: "bg-[#E65100]",   // Naranja quemado
+      fundacion: "bg-[#1976D2]",  // Azul oscuro estándar
+      conquista: "bg-[#6A1B9A]",// Púrpura profundo
+      campana: "bg-[#F57C00]",   // Naranja ámbar
+      final: "bg-[#757575]"       // Gris oscuro
+    };
+    return colores[tipo] || "bg-gray-600";
+  };
+
+  const getTipoGradient = (tipo) => {
+    const gradientes = {
+      inicio: "from-[#388E3C] to-[#4CAF50]",
+      batalla: "from-[#C62828] to-[#D32F2F]",
+      asedio: "from-[#EF6C00] to-[#E65100]",
+      fundacion: "from-[#1565C0] to-[#1976D2]",
+      conquista: "from-[#4A148C] to-[#6A1B9A]",
+      campana: "from-[#FB8C00] to-[#F57C00]",
+      final: "from-[#616161] to-[#757575]"
+    };
+    return gradientes[tipo] || "from-gray-700 to-gray-800";
+  };
+
+  const getTipoIcon = (tipo) => {
+    switch(tipo) {
+      case "inicio": return <Flag className="w-4 h-4" />;
+      case "batalla": return <Swords className="w-4 h-4" />;
+      case "asedio": return <Shield className="w-4 h-4" />;
+      case "fundacion": return <MapPin className="w-4 h-4" />;
+      case "conquista": return <Trophy className="w-4 h-4" />;
+      case "campana": return <Swords className="w-4 h-4" />;
+      case "final": return <Calendar className="w-4 h-4" />;
+      default: return <MapPin className="w-4 h-4" />;
+    }
+  };
+
+  const scrollToIndex = (index) => {
+    if (scrollContainerRef.current) {
+      const button = scrollContainerRef.current.children[index];
+      if (button) {
+        button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+  };
+
+  const handleNext = () => {
+    const nextIndex = (selectedBattle + 1) % conquistas.length;
+    setSelectedBattle(nextIndex);
+    scrollToIndex(nextIndex);
+  };
+
+  const handlePrev = () => {
+    const prevIndex = (selectedBattle - 1 + conquistas.length) % conquistas.length;
+    setSelectedBattle(prevIndex);
+    scrollToIndex(prevIndex);
+  };
+
+  const handleBattleSelect = (index) => {
+    setSelectedBattle(index);
+    scrollToIndex(index);
+  };
+
+  useEffect(() => {
+    scrollToIndex(selectedBattle);
+  }, [selectedBattle]); 
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-[#4A311A] via-[#8B4513] to-[#A0522D] p-4 font-merriweather text-[#F5DEB3]"> {/* Fondo terroso y tipografía serif */}
+      <style jsx global>{`
+        /* Importa las fuentes desde Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        body {
+          font-family: 'Merriweather', serif; /* Establece Merriweather como fuente predeterminada */
+        }
+        .font-merriweather {
+            font-family: 'Merriweather', serif;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+      `}</style>
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8 pt-6">
+          <h1 className="text-5xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F5DEB3] via-[#D2B48C] to-[#BC8F8F] mb-2 drop-shadow-lg">
+            Las Conquistas de Alejandro Magno
+          </h1>
+          <p className="text-xl text-[#F0E68C] font-merriweather">336 - 323 a.C. • De Macedonia hasta la India</p>
+        </div>
+
+        {/* Map Container */}
+        <div className="grid lg:grid-cols-3 gap-6 mb-6">
+          {/* Map */}
+          <div className="lg:col-span-2 bg-[#6B4423]/70 backdrop-blur-sm rounded-2xl shadow-2xl border border-[#A0522D] p-6">
+            <div className="relative w-full h-[600px] bg-gradient-to-br from-[#8B4513]/30 to-[#4A311A] rounded-xl border-2 border-[#D2B48C]/50 overflow-hidden">
+              {/* Background map texture (más sutil) */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#A0522D]/10 via-[#D2B48C]/10 to-[#8B4513]/10"></div>
+              
+              {/* Route lines */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none">
+                {conquistas.slice(0, -1).map((conquista, index) => {
+                  const next = conquistas[index + 1];
+                  return (
+                    <line
+                      key={index}
+                      x1={`${conquista.coordX}%`}
+                      y1={`${conquista.coordY}%`}
+                      x2={`${next.coordX}%`}
+                      y2={`${next.coordY}%`}
+                      stroke={index <= selectedBattle ? "#F0E68C" : "#A0522D"} {/* Amarillo cálido para el progreso */}
+                      strokeWidth="3"
+                      strokeDasharray={index <= selectedBattle ? "0" : "5,5"}
+                      className="transition-all duration-500"
+                    />
+                  );
+                })}
+              </svg>
+
+              {/* Battle markers */}
+              {conquistas.map((conquista, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleBattleSelect(index)}
+                  className={`absolute transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ${
+                    selectedBattle === index ? 'scale-150 z-20' : 'scale-100 z-10 hover:scale-125'
+                  }`}
+                  style={{
+                    left: `${conquista.coordX}%`,
+                    top: `${conquista.coordY}%`
+                  }}
+                >
+                  <div className={`${getTipoColor(conquista.tipo)} rounded-full p-3 shadow-2xl border-4 border-white ${
+                    selectedBattle === index ? 'ring-4 ring-[#F0E68C] ring-offset-2 ring-offset-[#4A311A] animate-pulse' : ''
+                  }`}>
+                    {getTipoIcon(conquista.tipo)}
+                  </div>
+                  {selectedBattle === index && (
+                    <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 bg-[#4A311A] text-[#F5DEB3] px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap shadow-xl border border-[#D2B48C]">
+                      {conquista.nombre}
+                    </div>
+                  )}
+                </button>
+              ))}
+
+              {/* Compass */}
+              <div className="absolute top-4 right-4 bg-[#4A311A]/80 backdrop-blur-sm rounded-full p-4 border-2 border-[#D2B48C]">
+                <div className="text-[#F0E68C] font-bold text-xs text-center">N</div>
+                <div className="flex justify-between items-center mt-1">
+                  <span className="text-[#F0E68C] font-bold text-xs">O</span>
+                  <div className="w-8 h-8 rounded-full border-2 border-[#D2B48C] flex items-center justify-center">
+                    <div className="w-1 h-1 bg-[#F0E68C] rounded-full"></div>
+                  </div>
+                  <span className="text-[#F0E68C] font-bold text-xs">E</span>
+                </div>
+                <div className="text-[#F0E68C] font-bold text-xs text-center mt-1">S</div>
+              </div>
+
+              {/* Scale */}
+              <div className="absolute bottom-4 left-4 bg-[#4A311A]/80 backdrop-blur-sm rounded-lg p-3 border border-[#D2B48C]">
+                <div className="flex items-center gap-2 text-[#F0E68C] text-xs font-bold mb-2">
+                  <MapPin className="w-3 h-3" />
+                  <span>~22,000 km recorridos</span>
+                </div>
+                <div className="h-2 w-24 bg-gradient-to-r from-[#4CAF50] via-[#F57C00] to-[#D32F2F] rounded"></div>
+                <div className="text-[#D2B48C] text-xs mt-1">336 a.C. → 323 a.C.</div>
+              </div>
+            </div>
+
+            {/* Timeline Navigation with Scroll */}
+            <div className="relative mt-4">
+              {/* Navigation Arrows */}
+              <button
+                onClick={handlePrev}
+                className="absolute -left-2 top-1/2 -translate-y-1/2 z-10 bg-[#8B4513] hover:bg-[#A0522D] text-white p-2 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+                aria-label="Anterior"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              
+              <button
+                onClick={handleNext}
+                className="absolute -right-2 top-1/2 -translate-y-1/2 z-10 bg-[#8B4513] hover:bg-[#A0522D] text-white p-2 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+                aria-label="Siguiente"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              {/* Scrollable Timeline */}
+              <div className="overflow-x-auto px-12 py-2 scrollbar-hide"> {/* Agregado scrollbar-hide */}
+                <div ref={scrollContainerRef} className="flex gap-2 pb-2">
+                  {conquistas.map((conquista, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleBattleSelect(index)}
+                      className={`flex-shrink-0 px-4 py-2 rounded-lg transition-all duration-300 font-merriweather ${
+                        selectedBattle === index 
+                          ? `${getTipoColor(conquista.tipo)} text-white scale-105 shadow-lg border-2 border-[#F0E68C]` 
+                          : 'bg-[#A0522D] text-[#F5DEB3] hover:bg-[#8B4513]'
+                      }`}
+                    >
+                      <div className="text-xs font-bold whitespace-nowrap">{conquista.año}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Progress Indicator */}
+              <div className="mt-3 bg-[#A0522D] h-2 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-[#F0E68C] to-[#D2B48C] transition-all duration-500"
+                  style={{ width: `${((selectedBattle + 1) / conquistas.length) * 100}%` }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Info Panel */}
+          <div className="bg-[#6B4423]/70 backdrop-blur-sm rounded-2xl shadow-2xl border border-[#A0522D] overflow-hidden">
+            <div className="relative h-64 overflow-hidden">
+              <img 
+                src={conquistas[selectedBattle].imagen}
+                alt={conquistas[selectedBattle].nombre}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  e.target.nextSibling.style.display = 'flex';
+                }}
+              />
+              <div className={`hidden w-full h-full items-center justify-center bg-gradient-to-br ${getTipoGradient(conquistas[selectedBattle].tipo)}`}>
+                <div className="text-white text-6xl">
+                  {getTipoIcon(conquistas[selectedBattle].tipo)}
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#4A311A] to-transparent" />
+              <div className={`absolute top-4 left-4 ${getTipoColor(conquistas[selectedBattle].tipo)} text-white px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2 shadow-xl font-merriweather`}>
+                {getTipoIcon(conquistas[selectedBattle].tipo)}
+                {conquistas[selectedBattle].año}
+              </div>
+            </div>
+
+            <div className="p-6">
+              <h3 className="text-2xl font-playfair font-bold text-[#F0E68C] mb-3">
+                {conquistas[selectedBattle].nombre}
+              </h3>
+
+              <p className="text-[#F5DEB3] leading-relaxed mb-4 font-merriweather">
+                {conquistas[selectedBattle].descripcion}
+              </p>
+
+              <div className="space-y-3">
+                <div className="bg-[#A0522D]/50 rounded-lg p-3">
+                  <div className="text-[#F0E68C] text-xs font-bold mb-1 flex items-center gap-2 font-merriweather">
+                    <Trophy className="w-4 h-4" />
+                    RESULTADO
+                  </div>
+                  <div className="text-white font-semibold font-merriweather">
+                    {conquistas[selectedBattle].resultado}
+                  </div>
+                </div>
+
+                <div className="bg-[#A0522D]/50 rounded-lg p-3">
+                  <div className="text-[#F0E68C] text-xs font-bold mb-1 flex items-center gap-2 font-merriweather">
+                    <Swords className="w-4 h-4" />
+                    FUERZAS
+                  </div>
+                  <div className="text-white font-semibold font-merriweather">
+                    {conquistas[selectedBattle].tropas}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#A0522D]">
+                <div className="text-[#D2B48C] text-sm font-merriweather">
+                  Evento {selectedBattle + 1} de {conquistas.length}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Legend */}
+        <div className="bg-[#6B4423]/70 backdrop-blur-sm rounded-xl p-6 shadow-xl border border-[#A0522D]">
+          <h4 className="text-[#F0E68C] font-playfair font-bold mb-4">Leyenda del Mapa:</h4>
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+            <div className="flex items-center gap-2">
+              <div className="bg-[#4CAF50] rounded-full p-2"><Flag className="w-4 h-4 text-white" /></div>
+              <span className="text-[#F5DEB3] text-sm font-merriweather">Inicio</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="bg-[#D32F2F] rounded-full p-2"><Swords className="w-4 h-4 text-white" /></div>
+              <span className="text-[#F5DEB3] text-sm font-merriweather">Batalla</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="bg-[#E65100] rounded-full p-2"><Shield className="w-4 h-4 text-white" /></div>
+              <span className="text-[#F5DEB3] text-sm font-merriweather">Asedio</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="bg-[#1976D2] rounded-full p-2"><MapPin className="w-4 h-4 text-white" /></div>
+              <span className="text-[#F5DEB3] text-sm font-merriweather">Fundación</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="bg-[#6A1B9A] rounded-full p-2"><Trophy className="w-4 h-4 text-white" /></div>
+              <span className="text-[#F5DEB3] text-sm font-merriweather">Conquista</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="bg-[#F57C00] rounded-full p-2"><Swords className="w-4 h-4 text-white" /></div>
+              <span className="text-[#F5DEB3] text-sm font-merriweather">Campaña</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="bg-[#757575] rounded-full p-2"><Calendar className="w-4 h-4 text-white" /></div>
+              <span className="text-[#F5DEB3] text-sm font-merriweather">Final</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MapaConquistas;
